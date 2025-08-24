@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sambhala Art Studio - Where Modernity Meets Tradition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, #ffd700, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="none" stroke="rgba(255,215,0,0.1)" stroke-width="0.5"/><circle cx="50" cy="50" r="35" fill="none" stroke="rgba(255,215,0,0.05)" stroke-width="0.3"/></svg>') center/300px;
+            animation: rotate 45s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            z-index: 2;
+            position: relative;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #ffd700, #ff6b35, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 4s ease-in-out infinite;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: -200% center; }
+            50% { background-position: 200% center; }
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ffd700, #ff6b35);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Featured Products Section */
+        .featured-section {
+            padding: 5rem 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: white;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffd700, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        /* Enhanced Product Gallery */
+        .product-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .showcase-item {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .showcase-item:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            border-color: #ffd700;
+        }
+
+        .showcase-image {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .showcase-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .showcase-item:hover .showcase-image img {
+            transform: scale(1.1);
+        }
+
+        .showcase-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,215,0,0.1), rgba(255,107,53,0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .showcase-item:hover .showcase-overlay {
+            opacity: 1;
+        }
+
+        .showcase-info {
+            padding: 2rem;
+        }
+
+        .showcase-info h3 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .showcase-info p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+        }
+
+        .showcase-price {
+            color: #ff6b35;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* Shop Grid */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            border-color: #ffd700;
+        }
+
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,215,0,0.1), rgba(255,107,53,0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h4 {
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            color: #ff6b35;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Category Navigation */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.8rem 1.8rem;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: linear-gradient(45deg, #ffd700, #ff6b35);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* About Page Enhancements */
+        .about-hero {
+            padding: 5rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #ffd700, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        /* Cards and Values */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .card, .value-card {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .card::before, .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,215,0,0.05), rgba(255,107,53,0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover, .value-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            border-color: #ffd700;
+        }
+
+        .card:hover::before, .value-card:hover::before {
+            opacity: 1;
+        }
+
+        .card h3, .value-card h4 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card p, .value-card p {
+            color: rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 2;
+        }
+
+        .value-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            text-align: center;
+        }
+
+        /* Contact Form Enhancements */
+        .contact-form {
+            max-width: 700px;
+            margin: 3rem auto;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            padding: 3rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .contact-form h3 {
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: white;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1.2rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .product-showcase,
+            .shop-grid,
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .about-hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .showcase-item,
+            .product-card {
+                margin: 0 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .loading {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Floating Elements */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Additional Visual Effects */
+        .glow {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo text-glow">🕉️ Sambhala Art Studio</a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('shop')">Shop</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="floating">Where Modernity Meets Tradition</h1>
+                <p>✨ Sacred Mandala Art for Mindful Living ✨</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-primary" onclick="showPage('shop')">🎨 Explore Our Collection</a>
+                    <a href="#" class="btn btn-secondary" onclick="showPage('about')">📖 Discover Our Story</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Showcase -->
+        <section class="featured-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured Masterpieces</h2>
+                    <p>Experience the beauty of traditional mandala art reimagined for modern living</p>
+                </div>
+                
+                <div class="product-showcase">
+                    <div class="showcase-item">
+                        <div class="showcase-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgqIoya0iZNkk6jQIQkf2vuKJvJEH1tuaocw&s">
+                            <div class="showcase-overlay"></div>
+                        </div>
+                        <div class="showcase-info">
+                            <h3> Handpainted Cream Colored Mandala Canvas Tote Bag</h3>
+                            <p>Hand-drawn intricate mandala featuring traditional. Perfect for meditation spaces and bringing peace to your home.</p>
+                            <div class="showcase-price">From ₹899</div>
+                        </div>
+                    </div>
+
+                    <div class="showcase-item">
+                        <div class="showcase-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuTOu-1_Ur4yzA5qNaowj-9vjgtqFKlmxllQ&s">
+                            <div class="showcase-overlay"></div>
+                        </div>
+                        <div class="showcase-info">
+                            <h3> YOGA DESIGN LAB | The Water Bottle </h3>
+                            <p>Beautiful water bottle inspired mandala art combining traditional Indian motifs with contemporary design aesthetics.</p>
+                            <div class="showcase-price">From ₹499</div>
+                        </div>
+                    </div>
+
+                    <div class="showcase-item">
+                        <div class="showcase-image">
+                            <img src="data:image/jpeg;base64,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">
+                            <div class="showcase-overlay"></div>
+                        </div>
+                        <div class="showcase-info">
+                            <h3>Unisex Mandala T-Shirt Design - Yoga Collection </h3>
+                            <p>Vibrant mandala featuring yoga T-Shirt. Brings blessings and positive energy to any space.</p>
+                            <div class="showcase-price">From ₹999</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Categories Preview -->
+                <div class="section-header" style="margin-top: 5rem;">
+                    <h2>Art for Every Aspect of Life</h2>
+                    <p>From wall art to wearables, carry mandala energy wherever you go</p>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card floating">
+                        <h3>🖼️ Wall Art & Prints</h3>
+                        <p>Transform your space with our collection of mandala wall art, canvas prints, and framed pieces. Each design is carefully crafted to bring harmony and beauty to your home.</p>
+                    </div>
+                    <div class="card floating">
+                        <h3>👕 Wearable Art</h3>
+                        <p>Express your spiritual journey through our mandala-inspired clothing line. From comfortable t-shirts to elegant scarves, wear your intentions with pride.</p>
+                    </div>
+                    <div class="card floating">
+                        <h3>🏠 Home & Lifestyle</h3>
+                        <p>Integrate mandala energy into daily life with our mugs, cushions, journals, and accessories. Every item is designed to remind you of life's sacred geometry.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="about-hero">
+            <div class="container">
+                <h1 class="text-glow">About Sambhala Art Studio</h1>
+                <p>Bridging ancient wisdom with contemporary expression</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="about-content glow">
+                <p>Welcome to <strong>Sambhala Art Studio</strong> – where modernity meets tradition in perfect harmony. We believe that art has the transformative power to elevate everyday objects into meaningful expressions of beauty, mindfulness, and spiritual connection.</p>
+                <br>
+                <p>Rooted in the sacred tradition of Mandala art, our creations honor ancient wisdom while embracing contemporary aesthetics. Each piece is thoughtfully designed to bring you products that are both spiritually meaningful and stylistically modern.</p>
+                <br>
+                <p>At Sambhala Art Studio, we take pride in infusing creativity into your daily life. Every design is carefully hand-crafted and mindfully placed on modern essentials, allowing you to carry a piece of sacred art wherever your journey takes you.</p>
+            </div>
+
+            <div class="section-header">
+                <h2>Our Vision & Values</h2>
+                <p>What drives our creative journey</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>🌟 Sacred Artistry</h3>
+                    <p>We honor the profound traditions behind mandala art while respectfully adapting them for contemporary life. Every piece carries the essence of ancient spiritual practices.</p>
+                </div>
+                <div class="card">
+                    <h3>🎯 Mindful Creation</h3>
+                    <p>Each mandala is created with intention, meditation, and deep respect for the artistic process. We believe that mindful creation leads to transformative experiences.</p>
+                </div>
+                <div class="card">
+                    <h3>🤝 Community Connection</h3>
+                    <p>Art creates bridges between people, cultures, and spiritual practices. We're building a community of individuals who appreciate the intersection of art and consciousness.</p>
+                </div>
+                <div class="card">
+                    <h3>🌍 Accessible Beauty</h3>
+                    <p>We're committed to making transformative art accessible to people from all walks of life, regardless of location, background, or spiritual practice.</p>
+                </div>
+            </div>
+
+          <div class="section-header" style="margin-top: 4rem;">
+                <h2>Meet Our Creative Team</h2>
+                <p>The passionate minds behind every mandala</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="C:\Users\Priya\Downloads\DM Photos\WhatsApp Image 2025-08-24 at 18.48.01_0be49573.jpg";">
+                    </div>
+                    <div class="team-info">
+                        <h4>Shubham Chaturvedi</h4>
+                        <p class="team-role">Chief Executive Officer</p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/2Q==" alt="Kavya Patel - Brand & Community Manager" style="width: 100%; height: 250px; object-fit: cover; border-radius: 15px;">
+                    </div>
+                    <div class="team-info">
+                        <h4>Shivi Tandon</h4>
+                        <p class="team-role">Chief Finance Officer</p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/2Q==" alt="Arjun Mehta - Digital Design Lead" style="width: 100%; height: 250px; object-fit: cover; border-radius: 15px;">
+                    </div>
+                    <div class="team-info">
+                        <h4>Shreya Srivastava</h4>
+                        <p class="team-role">Chief Human Resource Officer</p>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/2Q==" alt="Team Member" style="width: 100%; height: 250px; object-fit: cover; border-radius: 15px;">
+                    </div>
+                    <div class="team-info">
+                        <h4>Yashdeep Agarwal</h4>
+                        <p class="team-role">Chief Technical Officer</p>
+                    </div>
+                </div>
+
+                 <div class="team-card">
+                    <div class="team-photo">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/2Q==" alt="Arjun Mehta - Digital Design Lead" style="width: 100%; height: 250px; object-fit: cover; border-radius: 15px;">
+                    </div>
+                    <div class="team-info">
+                        <h4>Shreya Srivastava</h4>
+                        <p class="team-role">Chief Human Resource Officer</p>
+                    </div>
+                </div>
+            </div>
+
+    <!-- Shop Page -->
+    <div id="shop" class="page">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sacred Art Collection</h2>
+                <p>Discover handcrafted mandala art for your spiritual journey</p>
+            </div>
+            
+            <!-- Category Navigation -->
+            <div class="category-nav">
+                <button class="category-btn active" onclick="filterProducts('all')">All Items</button>
+                <button class="category-btn" onclick="filterProducts('wall-art')">Wall Art</button>
+                <button class="category-btn" onclick="filterProducts('wearables')">Wearables</button>
+                <button class="category-btn" onclick="filterProducts('home-decor')">Home & Lifestyle</button>
+                <button class="category-btn" onclick="filterProducts('custom')">Custom Designs</button>
+            </div>
+
+            <div class="shop-grid">
+                <!-- Wall Art Collection -->
+                <div class="product-card" data-category="wall-art">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=250&fit=crop&auto=format" alt="Sacred Lotus Mandala Canvas Print">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Sacred Lotus Mandala Print</h4>
+                        <p>Intricate black and white mandala featuring sacred lotus patterns. Hand-drawn design printed on premium canvas, perfect for meditation spaces.</p>
+                        <div class="product-price">₹1,899</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="wall-art">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1582210497936-74b3d6b7a7fd?w=400&h=250&fit=crop&auto=format" alt="Majestic Peacock Mandala">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Majestic Peacock Mandala</h4>
+                        <p>Beautiful peacock-inspired mandala with intricate feather patterns. A stunning centerpiece that brings grace and elegance to any room.</p>
+                        <div class="product-price">₹2,299</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="wall-art">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1589793965988-a6b01e74a8b0?w=400&h=250&fit=crop&auto=format" alt="Divine Ganesha Mandala">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Divine Ganesha Mandala</h4>
+                        <p>Colorful mandala featuring Lord Ganesha surrounded by intricate geometric patterns. Brings blessings and removes obstacles from your path.</p>
+                        <div class="product-price">₹2,599</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="wall-art">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1600298881974-6be191ceeda1?w=400&h=250&fit=crop&auto=format" alt="Traditional Portrait Mandala">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Traditional Portrait Mandala</h4>
+                        <p>Elegant portrait mandala featuring classical Indian artistry with modern mandala borders. A perfect blend of tradition and contemporary design.</p>
+                        <div class="product-price">₹2,199</div>
+                    </div>
+                </div>
+
+                <!-- Home & Lifestyle Collection -->
+                <div class="product-card" data-category="home-decor">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f601f7c96?w=400&h=250&fit=crop&auto=format" alt="Mandala Ceramic Mug Collection">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Mandala Ceramic Mug Set</h4>
+                        <p>Set of 5 colorful ceramic mugs featuring unique mandala designs with eagle motifs. Perfect for mindful mornings and spiritual tea ceremonies.</p>
+                        <div class="product-price">₹1,899</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="home-decor">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1615529328331-f8917597711f?w=400&h=250&fit=crop&auto=format" alt="Peaceful Mind Yoga Bottle">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Peaceful Mind Yoga Bottle</h4>
+                        <p>Stainless steel water bottle with mandala wing design and "Peaceful Mind" inscription. Perfect companion for yoga, meditation, and daily hydration.</p>
+                        <div class="product-price">₹899</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="home-decor">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=250&fit=crop&auto=format" alt="Mandala Water Bottle Black">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Sacred Geometry Water Bottle</h4>
+                        <p>Premium black stainless steel bottle featuring white mandala sacred geometry design. Keeps drinks cold for 24hrs and hot for 12hrs.</p>
+                        <div class="product-price">₹1,299</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="home-decor">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=250&fit=crop&auto=format" alt="Mandala Tote Bag">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Elephant Mandala Tote Bag</h4>
+                        <p>Beautiful yellow canvas tote bag featuring mandala elephants design. Eco-friendly, spacious, and perfect for carrying your daily essentials with style.</p>
+                        <div class="product-price">₹699</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="home-decor">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1603252109303-2c1181050e8f?w=400&h=250&fit=crop&auto=format" alt="Mandala Phone Case">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Butterfly Mandala Phone Case</h4>
+                        <p>Elegant pink phone case with intricate butterfly and mandala design. Premium protection with spiritual style for your daily companion.</p>
+                        <div class="product-price">₹599</div>
+                    </div>
+                </div>
+
+                <!-- Wearables Collection -->
+                <div class="product-card" data-category="wearables">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=250&fit=crop&auto=format" alt="Mandala T-Shirt Collection">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Mandala Circle T-Shirt Collection</h4>
+                        <p>Comfortable organic cotton t-shirts featuring beautiful mandala circle designs. Available in multiple colors - red, yellow, green, blue, and teal.</p>
+                        <div class="product-price">₹999</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="wearables">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1544298621-8ca374b5c3ab?w=400&h=250&fit=crop&auto=format" alt="Zodiac Mandala T-Shirt">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Zodiac Mandala T-Shirt</h4>
+                        <p>Unique mandala design incorporating zodiac symbols and astrological elements. Perfect for those who love celestial and spiritual themes.</p>
+                        <div class="product-price">₹1,199</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="wearables">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1600298881974-6be191ceeda1?w=400&h=250&fit=crop&auto=format" alt="Mandala Scarf">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Silk Mandala Scarf</h4>
+                        <p>Luxurious silk scarf with hand-painted traditional mandala design. Versatile accessory that adds spiritual elegance to any outfit.</p>
+                        <div class="product-price">₹2,499</div>
+                    </div>
+                </div>
+
+                <!-- Custom Designs -->
+                <div class="product-card" data-category="custom">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&h=250&fit=crop&auto=format" alt="Custom Mandala Design Service">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Personal Mandala Commission</h4>
+                        <p>Custom mandala designed specifically for your intentions, favorite colors, and personal spiritual journey. Includes detailed consultation and progress updates.</p>
+                        <div class="product-price">From ₹2,999</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="custom">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f601f3c96?w=400&h=250&fit=crop&auto=format" alt="Wedding Mandala">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Wedding Unity Mandala</h4>
+                        <p>Custom mandala celebrating the sacred union of two souls. Incorporates both partners' elements, perfect for ceremonies and anniversary gifts.</p>
+                        <div class="product-price">From ₹4,999</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="custom">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1582210497936-74b3d6b7a7fd?w=400&h=250&fit=crop&auto=format" alt="Corporate Mandala">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Corporate Wellness Mandala</h4>
+                        <p>Custom mandala designs for offices, wellness centers, and corporate spaces. Incorporates company values and creates positive, harmonious environments.</p>
+                        <div class="product-price">From ₹7,999</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="#" class="btn btn-primary">🛍️ View Complete Catalog</a>
+                <a href="#" class="btn btn-secondary" onclick="showPage('contact')">✨ Request Custom Design</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="container">
+            <div class="section-header">
+                <h2>Connect With Our Community</h2>
+                <p>Join us on this beautiful journey of art, spirituality, and mindful living</p>
+            </div>
+            
+            <!-- Contact Info Cards -->
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>📩 Email Us</h3>
+                    <p><strong>General Inquiries:</strong> hello@sambhalaart.com<br>
+                    <strong>Orders & Support:</strong> orders@sambhalaart.com<br>
+                    <strong>Custom Commissions:</strong> custom@sambhalaart.com</p>
+                    <br>
+                    <p>We typically respond within 24 hours and love connecting with fellow mandala enthusiasts and spiritual art lovers!</p>
+                </div>
+                <div class="card">
+                    <h3>📱 Follow Our Journey</h3>
+                    <p><strong>@SambhalaArtStudio</strong><br><br>
+                    🌟 <strong>Instagram:</strong> Daily inspiration & behind-the-scenes content<br>
+                    📘 <strong>Facebook:</strong> Community discussions & events<br>
+                </div>
+                <div class="card">
+                    <h3>📍 Visit Our Sacred Space</h3>
+                    <p><strong>Sambhala Art Studio</strong><br>
+                     Lucknow<br>
+                    Uttar Pradesh 226010, India</p>
+                    <br>
+                    <p>🕐 Open by appointment for personal consultations, workshops, and spiritual art sessions.</p>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h3>✨ Send us a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">Area of Interest</label>
+                        <select id="interest" name="interest" required>
+                            <option value="">Please select...</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="custom">Custom Mandala Commission</option>
+                            <option value="wholesale">Wholesale/Partnership</option>
+                            <option value="workshop">Workshop/Spiritual Event</option>
+                            <option value="press">Press/Media Inquiry</option>
+                            <option value="collaboration">Artist Collaboration</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Share your vision, ask questions, or tell us about your spiritual art journey..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Sacred Message ✨</button>
+                </form>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="section-header" style="margin-top: 5rem;">
+                <h2>Frequently Asked Questions</h2>
+                <p>Answers to common questions about our sacred art and services</p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>🎨 Custom Mandala Process</h3>
+                    <p><strong>How long do custom mandalas take?</strong><br>
+                    Typically 2-3 weeks from initial consultation to completion. We provide regular updates and involve you in the creative process. Rush orders available for additional fee.</p>
+                </div>
+                <div class="card">
+                    <h3>📦 Shipping & Delivery</h3>
+                    <p><strong>Do you ship internationally?</strong><br>
+                    Yes! We ship worldwide with love. Domestic orders arrive in 3-7 days, international orders in 1-3 weeks. All items are carefully packaged with eco-friendly materials.</p>
+                </div>
+                <div class="card">
+                    <h3>💝 Care & Maintenance</h3>
+                    <p><strong>How do I care for my mandala art?</strong><br>
+                    Keep artwork away from direct sunlight. Clean gently with soft, dry cloth. For best preservation, frame behind UV-protective glass in humidity-controlled environments.</p>
+                </div>
+                <div class="card">
+                    <h3>🔄 Returns & Satisfaction</h3>
+                    <p><strong>What's your return policy?</strong><br>
+                    30-day returns on standard items in original condition. Custom pieces are final sale, but we guarantee your complete satisfaction and will work with you until you're delighted.</p>
+                </div>
+                <div class="card">
+                    <h3>🌟 Authenticity & Quality</h3>
+                    <p><strong>Are your mandalas hand-drawn?</strong><br>
+                    Yes! Every mandala begins as a hand-drawn original by our skilled artists. We then carefully digitize and adapt them for various products while maintaining their sacred essence.</p>
+                </div>
+                <div class="card">
+                    <h3>🧘 Spiritual Significance</h3>
+                    <p><strong>Do you provide meaning behind designs?</strong><br>
+                    Absolutely! Each mandala comes with information about its spiritual significance, symbolism, and intended energy. We believe understanding enhances the transformative power of art.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced JavaScript functionality
+        function showPage(pageId) {
+            // Hide all pages with smooth transition
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                if (page.classList.contains('active')) {
+                    page.style.opacity = '0';
+                    page.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        page.classList.remove('active');
+                    }, 300);
+                }
+            });
+            
+            // Show selected page after transition
+            setTimeout(() => {
+                const targetPage = document.getElementById(pageId);
+                targetPage.classList.add('active');
+                targetPage.style.opacity = '1';
+                targetPage.style.transform = 'translateY(0)';
+                
+                // Update navigation active state
+                updateNavigation(pageId);
+                
+                // Smooth scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 300);
+        }
+
+        function updateNavigation(activePageId) {
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav');
+                const href = link.getAttribute('onclick');
+                if (href && href.includes(activePageId)) {
+                    link.classList.add('active-nav');
+                }
+            });
+        }
+
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            // Update active button with animation
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.transform = 'scale(1)';
+            });
+            
+            // Find and activate the clicked button
+            const activeBtn = Array.from(buttons).find(btn => 
+                btn.textContent.toLowerCase().includes(category === 'all' ? 'all items' : category.replace('-', ' '))
+            );
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.style.transform = 'scale(1.05)';
+            }
+            
+            // Filter products with stagger animation
+            products.forEach((product, index) => {
+                const shouldShow = category === 'all' || product.dataset.category === category;
+                
+                if (shouldShow) {
+                    setTimeout(() => {
+                        product.style.display = 'block';
+                        product.style.opacity = '0';
+                        product.style.transform = 'translateY(20px) scale(0.9)';
+                        
+                        // Animate in
+                        setTimeout(() => {
+                            product.style.opacity = '1';
+                            product.style.transform = 'translateY(0) scale(1)';
+                        }, 100);
+                    }, index * 50);
+                } else {
+                    product.style.opacity = '0';
+                    product.style.transform = 'translateY(20px) scale(0.9)';
+                    setTimeout(() => {
+                        product.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Enhanced interactions and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form submission with enhanced feedback
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    
+                    // Animate button
+                    submitBtn.textContent = '✨ Sending Sacred Message...';
+                    submitBtn.style.background = 'linear-gradient(45deg, #4ecdc4, #44a08d)';
+                    submitBtn.style.transform = 'scale(0.98)';
+                    
+                    // Simulate form processing
+                    setTimeout(() => {
+                        submitBtn.textContent = '🙏 Message Sent with Love!';
+                        submitBtn.style.background = 'linear-gradient(45deg, #56ab2f, #a8e6cf)';
+                        submitBtn.style.transform = 'scale(1.02)';
+                        
+                        // Reset form and button
+                        setTimeout(() => {
+                            submitBtn.textContent = originalText;
+                            submitBtn.style.background = '';
+                            submitBtn.style.transform = 'scale(1)';
+                            contactForm.reset();
+                            
+                            // Show thank you message
+                            showNotification('Thank you for reaching out! We\'ll connect with you soon. 🕉️');
+                        }, 3000);
+                    }, 2000);
+                });
+            }
+
+            // Enhanced product card interactions
+            const productCards = document.querySelectorAll('.product-card, .showcase-item');
+            productCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px) scale(1.03)';
+                    this.classList.add('glow');
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                    this.classList.remove('glow');
+                });
+
+                // Enhanced click interaction
+                card.addEventListener('click', function() {
+                    const productName = this.querySelector('h4').textContent;
+                    const productPrice = this.querySelector('.product-price, .showcase-price').textContent;
+                    
+                    // Create modal-like experience
+                    showProductDetail(productName, productPrice);
+                });
+            });
+
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.transform = 'translateY(0) scale(1)';
+                        entry.target.style.opacity = '1';
+                        entry.target.classList.add('floating');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for scroll animations
+            const animatedElements = document.querySelectorAll('.card, .product-card, .value-card, .showcase-item');
+            animatedElements.forEach(element => {
+                element.style.transform = 'translateY(30px) scale(0.95)';
+                element.style.opacity = '0';
+                element.style.transition = 'all 0.8s ease';
+                observer.observe(element);
+            });
+
+            // Enhanced input interactions
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.borderColor = '#ffd700';
+                    this.style.boxShadow = '0 0 0 3px rgba(255, 215, 0, 0.2)';
+                    this.style.transform = 'translateY(-3px) scale(1.02)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.style.borderColor = 'rgba(255,215,0,0.3)';
+                    this.style.boxShadow = 'none';
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Sacred particle effect
+            function createSacredParticle() {
+                const particle = document.createElement('div');
+                const symbols = ['🕉️', '✨', '🌸', '🦚', '🐘', '🔯'];
+                const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                particle.textContent = symbol;
+                particle.style.cssText = `
+                    position: fixed;
+                    font-size: ${Math.random() * 10 + 15}px;
+                    pointer-events: none;
+                    z-index: 1;
+                    left: ${Math.random() * 100}vw;
+                    top: 100vh;
+                    opacity: 0.7;
+                    animation: floatUp ${Math.random() * 6 + 6}s linear forwards;
+                `;
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    if (document.body.contains(particle)) {
+                        particle.remove();
+                    }
+                }, 12000);
+            }
+
+            // Create sacred particles periodically
+            setInterval(createSacredParticle, 4000);
+
+            // Mobile menu functionality
+            createMobileMenu();
+
+            // Initialize page transitions
+            initializePageTransitions();
+        });
+
+        // Helper functions
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(45deg, #ffd700, #ff6b35);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 25px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                z-index: 10000;
+                font-weight: 500;
+                transform: translateX(400px);
+                transition: transform 0.5s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => notification.remove(), 500);
+            }, 4000);
+        }
+
+        function showProductDetail(name, price) {
+            const message = `🎨 ${name}\n\n💰 ${price}\n\n✨ This sacred mandala is handcrafted with love and intention.\n\n🛒 Ready to bring this beautiful art into your life?\n\n(In a full e-commerce site, this would open a detailed product modal with high-resolution images, full descriptions, and purchase options)`;
+            alert(message);
+        }
+
+        function createMobileMenu() {
+            const mobileMenuToggle = document.createElement('div');
+            mobileMenuToggle.innerHTML = '☰';
+            mobileMenuToggle.className = 'mobile-menu-toggle';
+            mobileMenuToggle.style.cssText = `
+                display: none;
+                color: #ffd700;
+                font-size: 1.8rem;
+                cursor: pointer;
+                padding: 0.5rem;
+                transition: all 0.3s ease;
+                border-radius: 50%;
+                width: 50px;
+                height: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            `;
+            
+            document.querySelector('.nav-container').appendChild(mobileMenuToggle);
+
+            function checkMobile() {
+                const navLinks = document.querySelector('.nav-links');
+                const toggle = mobileMenuToggle;
+                
+                if (window.innerWidth <= 768) {
+                    toggle.style.display = 'flex';
+                    navLinks.style.cssText = `
+                        position: fixed;
+                        top: 80px;
+                        left: 0;
+                        width: 100%;
+                        background: rgba(0, 0, 0, 0.95);
+                        backdrop-filter: blur(20px);
+                        flex-direction: column;
+                        padding: 2rem 0;
+                        transform: translateY(-100%);
+                        transition: transform 0.4s ease;
+                        z-index: 999;
+                        border-radius: 0 0 25px 25px;
+                        border-bottom: 2px solid #ffd700;
+                    `;
+                    
+                    toggle.addEventListener('click', function() {
+                        const isOpen = navLinks.style.transform === 'translateY(0%)';
+                        navLinks.style.transform = isOpen ? 'translateY(-100%)' : 'translateY(0%)';
+                        this.innerHTML = isOpen ? '☰' : '✕';
+                        this.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+                        this.style.background = isOpen ? 'transparent' : 'rgba(255, 215, 0, 0.2)';
+                    });
+                } else {
+                    toggle.style.display = 'none';
+                    navLinks.style.cssText = '';
+                }
+            }
+
+            checkMobile();
+            window.addEventListener('resize', checkMobile);
+        }
+
+        function initializePageTransitions() {
+            // Add smooth transitions between pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.style.transition = 'all 0.5s ease';
+            });
+        }
+
+        // CSS for additional animations and effects
+        const additionalStyles = document.createElement('style');
+        additionalStyles.textContent = `
+            @keyframes floatUp {
+                to {
+                    transform: translateY(-100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+            
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+            }
+            
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-15px); }
+            }
+            
+            .active-nav {
+                color: #ffd700 !important;
+                background: rgba(255, 215, 0, 0.1);
+                border-radius: 20px;
+            }
+            
+            .active-nav::after {
+                width: 80% !important;
+            }
+            
+            .floating {
+                animation: float 4s ease-in-out infinite;
+            }
+            
+            .glow {
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+            }
+            
+            .text-glow {
+                text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            }
+            
+            .loading {
+                animation: pulse 2s ease-in-out infinite;
+            }
+            
+            /* Scrollbar styling */
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            
+            ::-webkit-scrollbar-track {
+                background: rgba(0, 0, 0, 0.2);
+                border-radius: 10px;
+            }
+            
+            ::-webkit-scrollbar-thumb {
+                background: linear-gradient(45deg, #ffd700, #ff6b35);
+                border-radius: 10px;
+            }
+            
+            ::-webkit-scrollbar-thumb:hover {
+                background: linear-gradient(45deg, #ff6b35, #ffd700);
+            }
+            
+            /* Enhanced hover effects */
+            .value-card:hover, .card:hover {
+                transform: translateY(-15px) scale(1.03);
+                background: rgba(0, 0, 0, 0.8);
+            }
+            
+            .showcase-item:hover {
+                transform: translateY(-15px) rotateY(5deg) scale(1.02);
+            }
+            
+            /* Button enhancements */
+            .btn:active {
+                transform: translateY(-3px) scale(1.02);
+            }
+            
+            .category-btn:active {
+                transform: translateY(-1px) scale(0.98);
+            }
+            
+            /* Form enhancements */
+            input::placeholder, textarea::placeholder {
+                color: rgba(255, 255, 255, 0.6);
+                font-style: italic;
+            }
+            
+            select option {
+                background: #333;
+                color: white;
+                padding: 0.5rem;
+            }
+            
+            /* Mobile responsive enhancements */
+            @media (max-width: 768px) {
+                .hero h1 { 
+                    font-size: 2.8rem;
+                    line-height: 1.2;
+                }
+                
+                .hero p {
+                    font-size: 1.4rem;
+                    margin-bottom: 2rem;
+                }
+                
+                .section-header h2 { 
+                    font-size: 2.5rem; 
+                }
+                
+                .section-header p {
+                    font-size: 1.1rem;
+                }
+                
+                .about-hero h1 {
+                    font-size: 2.8rem;
+                    line-height: 1.2;
+                }
+                
+                .product-showcase,
+                .shop-grid,
+                .cards-grid {
+                    grid-template-columns: 1fr;
+                    gap: 2rem;
+                }
+                
+                .showcase-item,
+                .product-card,
+                .card,
+                .value-card {
+                    margin: 0 0.5rem;
+                }
+                
+                .category-nav {
+                    justify-content: flex-start;
+                    overflow-x: auto;
+                    padding-bottom: 1rem;
+                    gap: 0.8rem;
+                }
+                
+                .category-btn {
+                    flex-shrink: 0;
+                    font-size: 0.85rem;
+                    padding: 0.7rem 1.4rem;
+                }
+                
+                .contact-form {
+                    margin: 2rem 1rem;
+                    padding: 2rem;
+                }
+                
+                .cta-buttons {
+                    flex-direction: column;
+                    gap: 1rem;
+                }
+                
+                .btn {
+                    width: 100%;
+                    max-width: 300px;
+                }
+                
+                /* Mobile navigation enhancements */
+                .nav-links a {
+                    padding: 1rem;
+                    margin: 0.5rem 0;
+                    border-radius: 15px;
+                    text-align: center;
+                    background: rgba(255, 215, 0, 0.1);
+                }
+                
+                .nav-links a:hover {
+                    background: rgba(255, 215, 0, 0.2);
+                    transform: scale(1.05);
+                }
+            }
+            
+            @media (max-width: 480px) {
+                .hero h1 {
+                    font-size: 2.2rem;
+                }
+                
+                .section-header h2 {
+                    font-size: 2rem;
+                }
+                
+                .container {
+                    padding: 1rem 0.5rem;
+                }
+                
+                .about-content,
+                .contact-form {
+                    padding: 2rem 1.5rem;
+                }
+                
+                .showcase-item,
+                .product-card {
+                    border-radius: 15px;
+                }
+                
+                .product-image,
+                .showcase-image {
+                    height: 200px;
+                }
+            }
+            
+            /* Print styles */
+            @media print {
+                nav, .cta-buttons, .contact-form, .category-nav {
+                    display: none !important;
+                }
+                
+                .page {
+                    page-break-after: always;
+                }
+                
+                body {
+                    background: white !important;
+                    color: black !important;
+                }
+                
+                .card, .product-card, .value-card {
+                    background: white !important;
+                    border: 1px solid #ccc !important;
+                    color: black !important;
+                }
+            }
+            
+            /* Accessibility enhancements */
+            @media (prefers-reduced-motion: reduce) {
+                * {
+                    animation-duration: 0.01ms !important;
+                    animation-iteration-count: 1 !important;
+                    transition-duration: 0.01ms !important;
+                }
+            }
+            
+            /* High contrast mode support */
+            @media (prefers-contrast: high) {
+                .card, .product-card, .value-card {
+                    border: 2px solid white;
+                }
+                
+                .btn {
+                    border: 2px solid white;
+                }
+            }
+            
+            /* Focus indicators for accessibility */
+            button:focus,
+            input:focus,
+            textarea:focus,
+            select:focus,
+            .btn:focus {
+                outline: 3px solid #ffd700;
+                outline-offset: 2px;
+            }
+            
+            /* Loading states */
+            .btn.loading {
+                position: relative;
+                color: transparent;
+            }
+            
+            .btn.loading::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 20px;
+                height: 20px;
+                border: 2px solid transparent;
+                border-top: 2px solid currentColor;
+                border-radius: 50%;
+                transform: translate(-50%, -50%);
+                animation: spin 1s linear infinite;
+            }
+            
+            @keyframes spin {
+                from { transform: translate(-50%, -50%) rotate(0deg); }
+                to { transform: translate(-50%, -50%) rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(additionalStyles);
+
+        // Initialize tooltips for better UX
+        function initializeTooltips() {
+            const tooltipElements = document.querySelectorAll('[data-tooltip]');
+            tooltipElements.forEach(element => {
+                element.addEventListener('mouseenter', showTooltip);
+                element.addEventListener('mouseleave', hideTooltip);
+            });
+        }
+
+        function showTooltip(e) {
+            const tooltip = document.createElement('div');
+            tooltip.textContent = e.target.getAttribute('data-tooltip');
+            tooltip.className = 'tooltip';
+            tooltip.style.cssText = `
+                position: absolute;
+                background: rgba(0, 0, 0, 0.9);
+                color: #ffd700;
+                padding: 0.5rem 1rem;
+                border-radius: 10px;
+                font-size: 0.9rem;
+                white-space: nowrap;
+                z-index: 10000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                border: 1px solid rgba(255, 215, 0, 0.3);
+            `;
+            
+            document.body.appendChild(tooltip);
+            
+            const rect = e.target.getBoundingClientRect();
+            tooltip.style.left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2) + 'px';
+            tooltip.style.top = rect.top - tooltip.offsetHeight - 10 + 'px';
+        }
+
+        function hideTooltip() {
+            const tooltip = document.querySelector('.tooltip');
+            if (tooltip) tooltip.remove();
+        }
+
+        // Performance optimization
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Optimized scroll handler
+        const handleScroll = debounce(() => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(0, 0, 0, 0.95)';
+                nav.style.backdropFilter = 'blur(25px)';
+            } else {
+                nav.style.background = 'rgba(0, 0, 0, 0.9)';
+                nav.style.backdropFilter = 'blur(20px)';
+            }
+        }, 10);
+
+        window.addEventListener('scroll', handleScroll);
+
+        // Service Worker for caching (if needed)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Commented out for demo - would register service worker in production
+                // navigator.serviceWorker.register('/sw.js');
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTooltips();
+            console.log('🕉️ Sambhala Art Studio website loaded with sacred energy! ✨');
+        });
+    </script>
+</body>
+</html>
